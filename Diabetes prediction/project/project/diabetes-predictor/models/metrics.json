@@ -1,0 +1,36 @@
+{
+  "logistic": {
+    "accuracy": 0.3,
+    "auc": 0.52,
+    "cv_mean": 0.65,
+    "cv_std": 0.09354143466934853
+  },
+  "random_forest": {
+    "accuracy": 0.3,
+    "auc": 0.36,
+    "cv_mean": 0.65,
+    "cv_std": 0.1224744871391589
+  },
+  "gradient_boosting": {
+    "accuracy": 0.4,
+    "auc": 0.33999999999999997,
+    "cv_mean": 0.6,
+    "cv_std": 0.2
+  },
+  "svm": {
+    "accuracy": 0.3,
+    "auc": 0.2,
+    "cv_mean": 0.625,
+    "cv_std": 0.1767766952966369
+  },
+  "xgboost": {
+    "accuracy": 0.3,
+    "auc": 0.44,
+    "cv_mean": 0.725,
+    "cv_std": 0.1457737973711325
+  },
+  "voting_ensemble": {
+    "accuracy": 0.3,
+    "auc": 0.4
+  }
+}

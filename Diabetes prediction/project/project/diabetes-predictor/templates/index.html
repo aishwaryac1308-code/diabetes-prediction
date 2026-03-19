@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Diabetes Risk Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container glass-card">
+        <h1>AI Diabetes Risk Analysis</h1>
+        
+        <form id="predictionForm" class="glass-card">
+            <div class="input-group">
+                <label for="pregnancies">Pregnancies</label>
+                <input type="number" id="pregnancies" name="pregnancies" required min="0" step="1" 
+                    placeholder="Enter number of pregnancies (0-20)">
+            </div>
+
+            <div class="input-group">
+                <label for="glucose">Glucose Level</label>
+                <input type="number" id="glucose" name="glucose" required min="0" max="300" 
+                    placeholder="Enter glucose level (70-300 mg/dL)">
+            </div>
+
+            <div class="input-group">
+                <label for="blood_pressure">Blood Pressure</label>
+                <input type="number" id="blood_pressure" name="blood_pressure" required min="0" max="200" 
+                    placeholder="Enter blood pressure (0-200 mm Hg)">
+            </div>
+
+            <div class="input-group">
+                <label for="skin_thickness">Skin Thickness</label>
+                <input type="number" id="skin_thickness" name="skin_thickness" required min="0" max="100" 
+                    placeholder="Enter skin thickness (0-100 mm)">
+            </div>
+
+            <div class="input-group">
+                <label for="insulin">Insulin Level</label>
+                <input type="number" id="insulin" name="insulin" required min="0" max="1000" 
+                    placeholder="Enter insulin level (0-1000 mu U/ml)">
+            </div>
+
+            <div class="input-group">
+                <label for="bmi">BMI</label>
+                <input type="number" id="bmi" name="bmi" required min="0" max="100" step="0.1" 
+                    placeholder="Enter BMI (10-80)">
+            </div>
+
+            <div class="input-group">
+                <label for="diabetes_pedigree">Pedigree Function</label>
+                <input type="number" id="diabetes_pedigree" name="diabetes_pedigree" required min="0" max="10" step="0.001" 
+                    placeholder="Enter diabetes pedigree (0-3)">
+            </div>
+
+            <div class="input-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" required min="0" max="120" 
+                    placeholder="Enter age (21-90 years)">
+            </div>
+
+            <button type="submit">Analyze Risk</button>
+        </form>
+
+        <div id="result" class="hidden glass-card">
+            <h2>AI Analysis Results</h2>
+            <div class="risk-indicator"></div>
+            <p id="diabetesType" class="diabetes-type"></p>
+            <p id="predictionText" class="risk-level"></p>
+            <p id="probabilityText" class="probability"></p>
+            
+            <div id="recommendations" class="recommendations-container glass-card">
+                <div class="recommendations-header">
+                    <h3>AI Health Recommendations</h3>
+                    <div id="urgencyIndicator" class="urgency-indicator"></div>
+                </div>
+                
+                <div class="recommendations-grid">
+                    <div class="recommendation-section medical-recommendations">
+                        <div class="section-header">
+                            <i class="section-icon">🏥</i>
+                            <h4>Medical Actions</h4>
+                        </div>
+                        <ul id="medicalRecommendations"></ul>
+                    </div>
+                    
+                    <div class="recommendation-section lifestyle-recommendations">
+                        <div class="section-header">
+                            <i class="section-icon">🌱</i>
+                            <h4>Lifestyle Changes</h4>
+                        </div>
+                        <ul id="lifestyleRecommendations"></ul>
+                    </div>
+                    
+                    <div class="recommendation-section monitoring-recommendations">
+                        <div class="section-header">
+                            <i class="section-icon">📊</i>
+                            <h4>Health Monitoring</h4>
+                        </div>
+                        <ul id="monitoringRecommendations"></ul>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="saveButton" class="hidden">Save Analysis Record</button>
+        </div>
+
+        <div id="error" class="hidden glass-card">
+            <p class="error-message"></p>
+            <button onclick="document.getElementById('error').classList.add('hidden')" class="close-error">Dismiss</button>
+        </div>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing your data...</p>
+        </div>
+
+        <div id="connectionError" class="hidden glass-card">
+            <p class="error-message">Connection error. Please check your internet connection and try again.</p>
+            <button onclick="window.location.reload()" class="retry-button">Retry</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<!-- Chatbot Floating Box -->
+<div id="chatbot-box">
+    <div id="chat-header">💬 Diabetes Chatbot</div>
+    <div id="chat-body"></div>
+    <div id="chat-input-area">
+        <input id="chat-input" type="text" placeholder="Ask me anything..." />
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+
+</body>
+</html>
